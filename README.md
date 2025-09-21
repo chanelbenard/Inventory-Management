@@ -36,7 +36,7 @@ Products “Name” column (header + data binding): lines 82 and 90
     - 10  <h1 class="mb-3">About Computer Store</h1>
     - 11–14  Descriptive paragraph about the store (products & parts)
     - 17  Back-to-Inventory link: th:href="@{/mainscreen}"
-Brief change: Added an About page with shop title/heading, descriptive copy, Bootstrap include, and a button linking back to the main inventory screen.
+ change: Added an About page with shop title/heading, descriptive copy, Bootstrap include, and a button linking back to the main inventory screen.
 Commit: 35ee2ac (add shop name, products and parts)
 File: src/main/java/com/example/demo/controllers/MainScreenControllerr.java
 Lines:
@@ -49,23 +49,23 @@ File: src/main/resources/templates/mainscreen.html
 
 [C) Customize UI — shop name, product names, part names]
 - Lines:
-  14  <title>Computer Store</title>                    (shop name in page title)
-  22  <h1>Computer Store Inventory Management</h1>     (shop name in header)
-  30  <h1>Shop</h1>                                     (section label)
-  32 <h2>Parts</h2>                                    (parts section label)
-  64  <h2>Products</h2>                                 (products section label)
-  46  <th>Name</th>                                     (parts "Name" column header)
-  54  <td th:text="${tempPart.name}">…</td>             (displays each part name)
-  82  <th>Name</th>                                     (products "Name" column header)
-  90  <td th:text="${tempProduct.name}">…</td>          (displays each product name)
+  14 <title>Computer Store</title>                    
+  22 <h1>Computer Store Inventory Management</h1>     (shop name in header)
+  30   <h1>Shop</h1>                                     (section label)
+  32<h2>Parts</h2>                                   
+  64<h2>Products</h2>                                
+  46 <th>Name</th>                                     
+  54  <td th:text="${tempPart.name}">…</td>            
+  82  <th>Name</th>           
+  90  <td th:text="${tempProduct.name}">…</td>       
  change: Customized the main screen to show the shop name and clearly labeled Parts/Products, including name columns that render part/product names from the model.
 Commit: 35ee2ac  (add shop name, products and parts)
 
 [D) About navigation ( on the main screen)]
-- Lines:
-    - 27 <a class="btn btn-outline-primary" th:href="@{/about}">About</a>   (button linking to About page)
-- Brief change: Added an About button on the main screen that routes to /about.
-- Commit: 35ee2ac  
+Lines:
+27 <a class="btn btn-outline-primary" th:href="@{/about}">About</a>   (button linking to About page)
+change: Added an About button on the main screen that routes to /about.
+Commit: 35ee2ac  
 
 
 # Part E parts and products, seeding.
@@ -89,3 +89,25 @@ Lines (start of each changed/added block):
 implemented conditional seeding for 5 parts and products cPU Cooler, Ram, PSU, Motherboard, SSD, CPU full, Gaming CPU, Mini Laptop, Mini CPU, Ipad large
 commit 31337c6
 
+### F) “Buy Now” Button
+
+Added a Buy Now button to each Product row
+Shows a green success or red out-of-stock message at the top of the page.
+File: src/main/java/com/example/demo/service/ProductService.java
+Line 20 add method signature: boolean buyOne(int productId);
+change: Exposes service API for purchasing a single unit of a product.
+
+File: src/main/java/com/example/demo/service/ProductServiceImpl.java
+Line 71  public boolean buyOne(int productId)
+change: Looks up product, checks current inv, decrements inv by 1 if > 0, saves, returns true/false.
+Handles not-found by returning false. Does NOT modify part inventories.
+
+File: src/main/java/com/example/demo/controllers/MainScreenControllerr.java
+line 68 @PostMapping("/product/{id}/buy") endpoint
+ change: Calls productService.buyOne(id), sets flash attributes ('success' or 'danger'), redirects to /mainscreen.
+
+File: src/main/resources/templates/mainscreen.html
+Line 30  flash message <div> showing success/failure
+Line 103 inline <form> posting to /product/${tempProduct.id}/buy with “Buy Now” button (next to Update/Delete)
+ change: Adds Buy Now button in Products table and displays purchase result message.
+Commit: 7047b74 
