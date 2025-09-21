@@ -11,6 +11,11 @@ import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 
+
+import java.util.Arrays;
+import java.util.HashSet;
+
+
 @Component
 public class BootStrapData implements CommandLineRunner {
 
@@ -27,95 +32,84 @@ public class BootStrapData implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) {
-
-        // print existing outsourced parts
-        outsourcedPartRepository.findAll()
-                .forEach(p -> System.out.println(p.getName() + " " + p.getCompanyName()));
+    public void run(String... args) throws Exception {
 
         System.out.println("Started in Bootstrap");
 
-        // = CONDITIONAL SEEDING ===
-        // Seed ONLY when BOTH Parts AND Products are empty (prevents overwriting real data)
-        if (partRepository.count() == 0 && productRepository.count() == 0) {
-            System.out.println("Seeding sample inventory (Computer Store) ...");
+        long partCount = partRepository.count();
+        long productCount = productRepository.count();
 
-            // ------- PARTS -----
+        // Seed ONLY when both parts and products are empty (per requirement E)
+        if (partCount == 0 && productCount == 0) {
+
+            // ----- Create 5 parts with min/max (G3) -----
             OutsourcedPart cpuCooler = new OutsourcedPart();
             cpuCooler.setName("CPU Cooler");
             cpuCooler.setPrice(10.99);
             cpuCooler.setInv(2);
             cpuCooler.setCompanyName("GenericCo");
+            cpuCooler.setMin(0);
+            cpuCooler.setMax(20);
 
             OutsourcedPart ram = new OutsourcedPart();
             ram.setName("Ram");
             ram.setPrice(13.99);
             ram.setInv(2);
             ram.setCompanyName("MemX");
+            ram.setMin(0);
+            ram.setMax(50);
 
             OutsourcedPart psu = new OutsourcedPart();
             psu.setName("PSU");
             psu.setPrice(50.99);
             psu.setInv(12);
             psu.setCompanyName("PSUPro");
+            psu.setMin(0);
+            psu.setMax(50);
 
             OutsourcedPart mobo = new OutsourcedPart();
             mobo.setName("Motherboard");
             mobo.setPrice(52.99);
             mobo.setInv(8);
             mobo.setCompanyName("BoardWorks");
+            mobo.setMin(0);
+            mobo.setMax(50);
 
             OutsourcedPart ssd = new OutsourcedPart();
             ssd.setName("SSD");
             ssd.setPrice(5.99);
             ssd.setInv(1);
             ssd.setCompanyName("FlashCo");
+            ssd.setMin(0);
+            ssd.setMax(50);
 
             partRepository.saveAll(Arrays.asList(cpuCooler, ram, psu, mobo, ssd));
 
-            // ---- PRODUCTS  ------
-            Product cpuFull = new Product();
-            cpuFull.setName("CPU full");
-            cpuFull.setPrice(200.99);
-            cpuFull.setInv(10);
-            // Associate parts (use getParts().addAll to work whether or not a setParts(...) exists)
-            cpuFull.getParts().addAll(Arrays.asList(cpuCooler, ram, mobo, psu, ssd));
+            // ----- Create 5 products (E) -----
+            Product p1 = new Product("CPU full", 200.99, 10);
+            Product p2 = new Product("Gaming CPU", 250.99, 5);
+            Product p3 = new Product("Mini Laptop", 100.99, 5);
+            Product p4 = new Product("Mini CPU", 229.99, 2);
+            Product p5 = new Product("Ipad large", 499.99, 1);
 
-            Product gamingCpu = new Product();
-            gamingCpu.setName("Gaming CPU");
-            gamingCpu.setPrice(250.99);
-            gamingCpu.setInv(5);
-            gamingCpu.getParts().addAll(Arrays.asList(cpuCooler, ram, mobo, psu, ssd));
+            // Associate parts to products using a Set (no duplicate parts in a product)
+            p1.setParts(new HashSet<>(Arrays.asList(cpuCooler, ram, mobo, psu, ssd)));
+            p2.setParts(new HashSet<>(Arrays.asList(cpuCooler, ram, mobo, psu)));
+            p3.setParts(new HashSet<>(Arrays.asList(ram, ssd, mobo, psu)));
+            p4.setParts(new HashSet<>(Arrays.asList(cpuCooler, psu, ssd)));
+            p5.setParts(new HashSet<>(Arrays.asList(ram, ssd)));
 
-            Product miniLaptop = new Product();
-            miniLaptop.setName("Mini Laptop");
-            miniLaptop.setPrice(100.99);
-            miniLaptop.setInv(5);
-            miniLaptop.getParts().addAll(Arrays.asList(ram, mobo, ssd, psu));
+            productRepository.saveAll(Arrays.asList(p1, p2, p3, p4, p5));
 
-            Product miniCpu = new Product();
-            miniCpu.setName("Mini CPU");
-            miniCpu.setPrice(229.99);
-            miniCpu.setInv(2);
-            miniCpu.getParts().addAll(Arrays.asList(cpuCooler, ram, mobo, ssd));
-
-            Product ipadLarge = new Product();
-            ipadLarge.setName("Ipad large");
-            ipadLarge.setPrice(499.99);
-            ipadLarge.setInv(1);
-            ipadLarge.getParts().addAll(Arrays.asList(ram, mobo, ssd));
-
-            productRepository.saveAll(Arrays.asList(cpuFull, gamingCpu, miniLaptop, miniCpu, ipadLarge));
-
-            System.out.println("Sample inventory inserted.");
+            System.out.println("Seeded 5 parts and 5 products (with min/max).");
         } else {
             System.out.println("Skipping seed: inventory already present.");
         }
 
-        // print
         System.out.println("Number of Products " + productRepository.count());
         System.out.println(productRepository.findAll());
         System.out.println("Number of Parts " + partRepository.count());
         System.out.println(partRepository.findAll());
     }
+
 }
