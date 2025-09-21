@@ -22,6 +22,17 @@
 <p><input type="text" th:field="*{inv}" placeholder="Inventory" class="form-control mb-4 col-4"/></p>
     <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</p>
 
+    <div class="mb-3">
+        <label for="min" class="form-label">Minimum</label>
+        <input id="min" type="number" class="form-control" th:field="*{min}" min="0" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="max" class="form-label">Maximum</label>
+        <input id="max" type="number" class="form-control" th:field="*{max}" min="0" required>
+    </div>
+
+
     <p><input type="text" th:field="*{companyName}" placeholder="Company Name" class="form-control mb-4 col-4"/></p>
 
 <p><input type="submit" value="Submit" /></p>

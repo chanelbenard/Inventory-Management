@@ -9,7 +9,13 @@ import com.example.demo.repositories.ProductRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import java.util.Arrays;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.Set;
+import java.util.function.BiConsumer;
+
+
+
 
 
 import java.util.Arrays;
@@ -32,17 +38,15 @@ public class BootStrapData implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) throws Exception {
+    public void run(String... args) {
 
         System.out.println("Started in Bootstrap");
 
         long partCount = partRepository.count();
         long productCount = productRepository.count();
 
-        // Seed ONLY when both parts and products are empty (per requirement E)
-        if (partCount == 0 && productCount == 0) {
-
-            // ----- Create 5 parts with min/max (G3) -----
+        // 1) Seed PARTS if missing
+        if (partCount == 0) {
             OutsourcedPart cpuCooler = new OutsourcedPart();
             cpuCooler.setName("CPU Cooler");
             cpuCooler.setPrice(10.99);
@@ -84,26 +88,50 @@ public class BootStrapData implements CommandLineRunner {
             ssd.setMax(50);
 
             partRepository.saveAll(Arrays.asList(cpuCooler, ram, psu, mobo, ssd));
+            System.out.println("Seeded 5 parts.");
+        }
 
-            // ----- Create 5 products (E) -----
-            Product p1 = new Product("CPU full", 200.99, 10);
-            Product p2 = new Product("Gaming CPU", 250.99, 5);
+        // 2) Seed PRODUCTS if missing
+        if (productCount == 0) {
+            Product p1 = new Product("CPU full",   200.99, 10);
+            Product p2 = new Product("Gaming CPU",  250.99, 5);
             Product p3 = new Product("Mini Laptop", 100.99, 5);
-            Product p4 = new Product("Mini CPU", 229.99, 2);
-            Product p5 = new Product("Ipad large", 499.99, 1);
+            Product p4 = new Product("Mini CPU",    229.99, 2);
+            Product p5 = new Product("Ipad large",  499.99, 1);
 
-            // Associate parts to products using a Set (no duplicate parts in a product)
-            p1.setParts(new HashSet<>(Arrays.asList(cpuCooler, ram, mobo, psu, ssd)));
-            p2.setParts(new HashSet<>(Arrays.asList(cpuCooler, ram, mobo, psu)));
-            p3.setParts(new HashSet<>(Arrays.asList(ram, ssd, mobo, psu)));
-            p4.setParts(new HashSet<>(Arrays.asList(cpuCooler, psu, ssd)));
-            p5.setParts(new HashSet<>(Arrays.asList(ram, ssd)));
-
+            // Save first so they have IDs
             productRepository.saveAll(Arrays.asList(p1, p2, p3, p4, p5));
 
-            System.out.println("Seeded 5 parts and 5 products (with min/max).");
-        } else {
-            System.out.println("Skipping seed: inventory already present.");
+            // Load existing parts and index by name
+            Map<String, Part> byName = new HashMap<>();
+            for (Part pt : partRepository.findAll()) {
+                byName.put(pt.getName(), pt);
+            }
+
+            // Link helper: update BOTH sides; record touched owning-side Parts
+            Set<Part> touched = new HashSet<>();
+            BiConsumer<Product, Part[]> link = (prod, parts) -> {
+                for (Part pt : parts) {
+                    prod.getParts().add(pt);     // inverse side
+                    pt.getProducts().add(prod);  // owning side -> required for join table
+                    touched.add(pt);
+                }
+            };
+
+            link.accept(p1, new Part[]{ byName.get("CPU Cooler"), byName.get("Ram"),
+                    byName.get("Motherboard"), byName.get("PSU"), byName.get("SSD") });
+            link.accept(p2, new Part[]{ byName.get("CPU Cooler"), byName.get("Ram"),
+                    byName.get("Motherboard"), byName.get("PSU") });
+            link.accept(p3, new Part[]{ byName.get("Ram"), byName.get("SSD"),
+                    byName.get("Motherboard"), byName.get("PSU") });
+            link.accept(p4, new Part[]{ byName.get("CPU Cooler"), byName.get("PSU"),
+                    byName.get("SSD") });
+            link.accept(p5, new Part[]{ byName.get("Ram"), byName.get("SSD") });
+
+            // Persist the join rows by saving the OWNING side (Part)
+            partRepository.saveAll(touched);
+
+            System.out.println("Seeded 5 products and linked parts.");
         }
 
         System.out.println("Number of Products " + productRepository.count());
@@ -111,5 +139,4 @@ public class BootStrapData implements CommandLineRunner {
         System.out.println("Number of Parts " + partRepository.count());
         System.out.println(partRepository.findAll());
     }
-
 }
