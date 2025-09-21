@@ -66,4 +66,20 @@ public class ProductServiceImpl implements ProductService{
         }
         return (List<Product>) productRepository.findAll();
     }
+
+    @Override
+    public boolean buyOne(int productId) {
+        try {
+            Product p = findById(productId);                 // throws if not found
+            int current = p.getInv();                // <-- get int directly (no null check)
+
+            if (current <= 0) return false;                  // out of stock
+            p.setInv(current - 1);                           // decrement  inventory
+            save(p);                                         // parts inventory is not changed
+            return true;
+        } catch (RuntimeException ex) {
+            return false;                                    // product not found
+        }
+    }
+
 }
