@@ -1,5 +1,75 @@
 # D287 / 4084 Inventory App — Changes
 
+http://localhost:8080/mainscreen
+
+## Git repository URL https://gitlab.com/wgu-gitlab-environment/student-repos/cbenar7/d287-java-frameworks.git
+
+## Git Repository History
+Sep 22, 2025
+Chanel Benard's avatar
+added unit tests part I
+Chanel Benard authored 26 minutes ago
+abb874fe
+Chanel Benard's avatar
+added unit tests part I
+Chanel Benard authored 27 minutes ago
+6e004d7c
+Sep 21, 2025
+Chanel Benard's avatar
+feat(step G): add min/max to Part + update forms, seed data, and persistence config
+Chanel Benard authored 8 hours ago
+ee2fb31a
+Chanel Benard's avatar
+use inhousePartService rename from partService and min≤inv≤max
+Chanel Benard authored 9 hours ago
+fa38832e
+Chanel Benard's avatar
+seed, add 5 parts with min/max and 5 products
+Chanel Benard authored 9 hours ago
+203b8ca0
+Chanel Benard's avatar
+add min/max fields to Part G1
+Chanel Benard authored 1 day ago
+d67979f5
+Chanel Benard's avatar
+readme. add Part F entries with line numbers
+Chanel Benard authored 1 day ago
+3e9f5211
+Chanel Benard's avatar
+add Buy Now button to products table part f
+Chanel Benard authored 1 day ago
+e39bdbe7
+Chanel Benard's avatar
+update buy
+Chanel Benard authored 1 day ago
+7047b748
+Chanel Benard's avatar
+docs(readme): add Part E Readme file updated
+Chanel Benard authored 1 day ago
+2373930d
+Chanel Benard's avatar
+seed, parts/products part E
+Chanel Benard authored 1 day ago
+31337c67
+Chanel Benard's avatar
+docs(readme): record Part D locations + commit id; add screenshot
+Chanel Benard authored 1 day ago
+a0553348
+Sep 20, 2025
+Chanel Benard's avatar
+add shop name, products and parts.
+Chanel Benard authored 1 day ago
+35ee2ac4
+Chanel Benard's avatar
+Merge branch 'main' into Working
+Chanel Benard authored 1 day ago
+1d203422
+Chanel Benard's avatar
+add about page and navigation link on main screen
+Chanel Benard authored 1 day ago
+ce449b89
+
+
 
 
 ## How to Run
@@ -117,4 +187,4 @@ File: src/test/java/com/example/demo/domain/PartTest.java
 New tests inside PartTest:
 getAndSetMin() / getAndSetMax() — verify getters/setters.
 minCannotBeNegative() / maxCannotBeNegative() — assert that @Min(0) validation rejects negative values using a Validator.
-commit
+commit abb874fe
