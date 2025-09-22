@@ -46,7 +46,9 @@ public class BootStrapData implements CommandLineRunner {
         long productCount = productRepository.count();
 
         // 1) Seed PARTS if missing
-        if (partCount == 0) {
+        if (partRepository.count()==0)
+            {
+
             OutsourcedPart cpuCooler = new OutsourcedPart();
             cpuCooler.setName("CPU Cooler");
             cpuCooler.setPrice(10.99);
@@ -87,8 +89,16 @@ public class BootStrapData implements CommandLineRunner {
             ssd.setMin(0);
             ssd.setMax(50);
 
-            partRepository.saveAll(Arrays.asList(cpuCooler, ram, psu, mobo, ssd));
-            System.out.println("Seeded 5 parts.");
+            partRepository.save(cpuCooler);
+            partRepository.save(ram);
+            partRepository.save(psu);
+            partRepository.save(mobo);
+            partRepository.save(ssd);
+
+
+
+//            partRepository.saveAll(Arrays.asList(cpuCooler, ram, psu, mobo, ssd));
+//            System.out.println("Seeded 5 parts.");
         }
 
         // 2) Seed PRODUCTS if missing
@@ -99,39 +109,49 @@ public class BootStrapData implements CommandLineRunner {
             Product p4 = new Product("Mini CPU",    229.99, 2);
             Product p5 = new Product("Ipad large",  499.99, 1);
 
+
+
+            productRepository.save(p1);
+            productRepository.save(p2);
+            productRepository.save(p3);
+            productRepository.save(p4);
+            productRepository.save(p5);
+
+
+
             // Save first so they have IDs
-            productRepository.saveAll(Arrays.asList(p1, p2, p3, p4, p5));
-
-            // Load existing parts and index by name
-            Map<String, Part> byName = new HashMap<>();
-            for (Part pt : partRepository.findAll()) {
-                byName.put(pt.getName(), pt);
-            }
-
-            // Link helper: update BOTH sides; record touched owning-side Parts
-            Set<Part> touched = new HashSet<>();
-            BiConsumer<Product, Part[]> link = (prod, parts) -> {
-                for (Part pt : parts) {
-                    prod.getParts().add(pt);     // inverse side
-                    pt.getProducts().add(prod);  // owning side -> required for join table
-                    touched.add(pt);
-                }
-            };
-
-            link.accept(p1, new Part[]{ byName.get("CPU Cooler"), byName.get("Ram"),
-                    byName.get("Motherboard"), byName.get("PSU"), byName.get("SSD") });
-            link.accept(p2, new Part[]{ byName.get("CPU Cooler"), byName.get("Ram"),
-                    byName.get("Motherboard"), byName.get("PSU") });
-            link.accept(p3, new Part[]{ byName.get("Ram"), byName.get("SSD"),
-                    byName.get("Motherboard"), byName.get("PSU") });
-            link.accept(p4, new Part[]{ byName.get("CPU Cooler"), byName.get("PSU"),
-                    byName.get("SSD") });
-            link.accept(p5, new Part[]{ byName.get("Ram"), byName.get("SSD") });
-
-            // Persist the join rows by saving the OWNING side (Part)
-            partRepository.saveAll(touched);
-
-            System.out.println("Seeded 5 products and linked parts.");
+//            productRepository.saveAll(Arrays.asList(p1, p2, p3, p4, p5));
+//
+//            // Load existing parts and index by name
+//            Map<String, Part> byName = new HashMap<>();
+//            for (Part pt : partRepository.findAll()) {
+//                byName.put(pt.getName(), pt);
+//            }
+//
+//            // Link helper: update BOTH sides; record touched owning-side Parts
+//            Set<Part> touched = new HashSet<>();
+//            BiConsumer<Product, Part[]> link = (prod, parts) -> {
+//                for (Part pt : parts) {
+//                    prod.getParts().add(pt);     // inverse side
+//                    pt.getProducts().add(prod);  // owning side -> required for join table
+//                    touched.add(pt);
+//                }
+//            };
+//
+//            link.accept(p1, new Part[]{ byName.get("CPU Cooler"), byName.get("Ram"),
+//                    byName.get("Motherboard"), byName.get("PSU"), byName.get("SSD") });
+//            link.accept(p2, new Part[]{ byName.get("CPU Cooler"), byName.get("Ram"),
+//                    byName.get("Motherboard"), byName.get("PSU") });
+//            link.accept(p3, new Part[]{ byName.get("Ram"), byName.get("SSD"),
+//                    byName.get("Motherboard"), byName.get("PSU") });
+//            link.accept(p4, new Part[]{ byName.get("CPU Cooler"), byName.get("PSU"),
+//                    byName.get("SSD") });
+//            link.accept(p5, new Part[]{ byName.get("Ram"), byName.get("SSD") });
+//
+//            // Persist the join rows by saving the OWNING side (Part)
+//            partRepository.saveAll(touched);
+//
+//            System.out.println("Seeded 5 products and linked parts.");
         }
 
         System.out.println("Number of Products " + productRepository.count());
