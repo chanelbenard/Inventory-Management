@@ -111,3 +111,10 @@ Line 30  flash message <div> showing success/failure
 Line 103 inline <form> posting to /product/${tempProduct.id}/buy with “Buy Now” button (next to Update/Delete)
  change: Adds Buy Now button in Products table and displays purchase result message.
 Commit: 7047b74 
+
+## ---Part I --//
+File: src/test/java/com/example/demo/domain/PartTest.java
+New tests inside PartTest:
+getAndSetMin() / getAndSetMax() — verify getters/setters.
+minCannotBeNegative() / maxCannotBeNegative() — assert that @Min(0) validation rejects negative values using a Validator.
+commit
