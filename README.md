@@ -182,9 +182,24 @@ Line 103 inline <form> posting to /product/${tempProduct.id}/buy with “Buy Now
  change: Adds Buy Now button in Products table and displays purchase result message.
 Commit: 7047b74 
 
+**fixed buy now button validation in addproductcontroller.java
+commit 2bede019
+
+
 ## ---Part I --//
 File: src/test/java/com/example/demo/domain/PartTest.java
 New tests inside PartTest:
 getAndSetMin() / getAndSetMax() — verify getters/setters.
 minCannotBeNegative() / maxCannotBeNegative() — assert that @Min(0) validation rejects negative values using a Validator.
 commit abb874fe
+
+
+
+
+
+# G/H Min Max and Validation)
+domain/Part.java fields min, max getters/setters
+controllers/AddInhousePartController.java: returns InhousePartForm on errors and min/max/inv checks
+controllers/AddOutsourcedPartController.java: min/max/inv checks before save
+templates/InhousePartForm.html, OutsourcedPartForm.html: th:errors for min and max
+controllers/AddProductController.java: headroom check to prevent parts less than min

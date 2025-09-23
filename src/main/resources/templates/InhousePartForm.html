@@ -23,11 +23,14 @@
     <div class="mb-3">
         <label for="min" class="form-label">Minimum</label>
         <input id="min" type="number" class="form-control" th:field="*{min}" min="0" required>
+        <p class="text-danger" th:if="${#fields.hasErrors('min')}" th:errors="*{min}">Min error</p>
+
     </div>
 
     <div class="mb-3">
         <label for="max" class="form-label">Maximum</label>
         <input id="max" type="number" class="form-control" th:field="*{max}" min="0" required>
+        <p class="text-danger" th:if="${#fields.hasErrors('max')}" th:errors="*{max}">Max error</p>
     </div>
 
 

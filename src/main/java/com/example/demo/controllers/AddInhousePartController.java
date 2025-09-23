@@ -30,7 +30,7 @@ public class AddInhousePartController {
     public String showFormAddInhousePart(Model model){
         model.addAttribute("inhousepart", new InhousePart());
         // If your file is InhousePartForm.html (capital I), change to "InhousePartForm"
-        return "inhousePartForm";
+        return "InhousePartForm";
     }
 
     @PostMapping("/saveInPart")
@@ -39,7 +39,10 @@ public class AddInhousePartController {
             BindingResult result,
             Model model) {
 
-        // G5: enforce min ≤ inv ≤ max
+
+
+
+        // G5  min ≤ inv ≤ max
         if (p.getMin() > p.getMax()) {
             result.rejectValue("min", "min.gt.max", "Minimum cannot be greater than Maximum.");
         }
@@ -52,7 +55,7 @@ public class AddInhousePartController {
 
         if (result.hasErrors()) {
             // If your file is InhousePartForm.html (capital I), change to "InhousePartForm"
-            return "inhousePartForm";
+            return "InhousePartForm";
         }
 
         inhousePartService.save(p);
