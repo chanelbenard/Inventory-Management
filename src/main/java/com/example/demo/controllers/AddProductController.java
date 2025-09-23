@@ -13,6 +13,9 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+
 import javax.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +34,10 @@ public class AddProductController {
     private List<Part> theParts;
     private static Product product1;
     private Product product;
+
+    @Autowired
+    private ProductService productService;   // so we can call buyOne(...)
+
 
     @GetMapping("/showFormAddProduct")
     public String showFormAddPart(Model theModel) {
@@ -73,23 +80,50 @@ public class AddProductController {
  //       this.product=product;
 //        product.getParts().addAll(assparts);
         else {
+
             ProductService repo = context.getBean(ProductServiceImpl.class);
-            if(product.getId()!=0) {
-                Product product2 = repo.findById((int) product.getId());
-                PartService partService1 = context.getBean(PartServiceImpl.class);
-                if(product.getInv()- product2.getInv()>0) {
-                    for (Part p : product2.getParts()) {
-                        int inv = p.getInv();
-                        p.setInv(inv - (product.getInv() - product2.getInv()));
-                        partService1.save(p);
-                    }
-                }
+
+            Product existing = null;
+            if (product.getId() != 0) {
+                try {
+                    existing = repo.findById((int) product.getId());
+                } catch (Exception ignored) {}
             }
-            else{
+
+            List<Part> partsToCheck = new ArrayList<>();
+            if (product.getParts() != null && !product.getParts().isEmpty()) {
+                partsToCheck.addAll(product.getParts());
+            } else if (existing != null && existing.getParts() != null) {
+                partsToCheck.addAll(existing.getParts());
+            }
+
+            int allowedByParts = Integer.MAX_VALUE;
+            for (Part p : partsToCheck) {
+                int headroom = p.getInv() - p.getMin();   // how many units we can “afford” before p < min
+                if (headroom < allowedByParts) allowedByParts = headroom;
+            }
+            if (!partsToCheck.isEmpty() && product.getInv() > allowedByParts) {
+                bindingResult.reject("product.inv.too.high",
+                        "Product inventory would imply parts falling below minimum. " +
+                                "Reduce product inventory or increase part stock.");
+                // Rebuild page model for errors and return to form
+                theModel.addAttribute("parts", partService.findAll());
+                List<Part> availParts = new ArrayList<>();
+                for (Part p : partService.findAll()) {
+                    if (!partsToCheck.contains(p)) availParts.add(p);
+                }
+                theModel.addAttribute("availparts", availParts);
+                theModel.addAttribute("assparts", partsToCheck);
+                return "productForm";
+            }
+
+            if (product.getId() == 0 && product.getInv() < 0) {
                 product.setInv(0);
             }
+
             repo.save(product);
             return "confirmationaddproduct";
+
         }
     }
 
@@ -173,4 +207,16 @@ public class AddProductController {
         theModel.addAttribute("availparts",availParts);
         return "productForm";
     }
+
+    @PostMapping("/product/{id}/buy")
+    public String buyOne(@PathVariable int id, RedirectAttributes ra) {
+        boolean ok = productService.buyOne(id);
+        if (ok) {
+            ra.addFlashAttribute("message", "Purchase successful.");
+        } else {
+            ra.addFlashAttribute("error", "Purchase failed: out of stock or product not found.");
+        }
+        return "redirect:/mainscreen";
+    }
+
 }
