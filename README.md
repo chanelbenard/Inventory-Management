@@ -1,26 +1,97 @@
-<strong>** DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. ** </strong>
+# Inventory Management Web Application
 
-# WESTERN GOVERNORS UNIVERSITY 
-## D287 – JAVA FRAMEWORKS
-Welcome to Java Frameworks! This is an opportunity for students to implement user interfaces and learn to leverage existing frameworks, assets, and content for object-oriented programming.
-FOR SPECIFIC TASK INSTRUCTIONS AND REQUIREMENTS FOR THIS ASSESSMENT, PLEASE REFER TO THE COURSE PAGE.
-## BASIC INSTRUCTIONS
-For this project, you will use the Integrated Development Environment (IDE) link in the web links section of this assessment to install the IDE, IntelliJ IDEA (Ultimate Edition). All relevant links are on the course page. Please refer to the course of study for specific links. You will sign up for a free student license using your WGU.edu email address. Please see the “IntelliJ Ultimate Edition Instructions” attachment for instructions on how do this. Next you will download the “Inventory Management Application Template Code” provided in the web links section and open it in IntelliJ IDEA (Ultimate Edition). You will upload this project to a private external GitLab repository and backup regularly. As a part of this, you have been provided with a base code (starting point). 
+A full-stack Java web application for managing products, parts, inventory levels, and purchasing operations.
 
-## SUPPLEMENTAL RESOURCES  
-1.	How to clone a project to IntelliJ using Git?
+## Overview
 
-> Ensure that you have Git installed on your system and that IntelliJ is installed using [Toolbox](https://www.jetbrains.com/toolbox-app/). Make sure that you are using version 2022.3.2. Once this has been confirmed, click the clone button and use the 'IntelliJ IDEA (HTTPS)' button. This will open IntelliJ with a prompt to clone the proejct. Save it in a safe location for the directory and press clone. IntelliJ will prompt you for your credentials. Enter in your WGU Credentials and the project will be cloned onto your local machine.  
+This project enhanced an existing inventory management application using Java and Spring Boot.
 
-2. How to create a branch and start Development?
+The application allows users to manage products and parts, enforce inventory limits, process purchases, validate user input, and store application data using relational database persistence.
 
-- GitLab method
-> Press the '+' button located near your branch name. In the dropdown list, press the 'New branch' button. This will allow you to create a name for your branch. Once the branch has been named, you can select 'Create Branch' to push the branch to your repository.
+The project demonstrates full-stack development, object-oriented programming, MVC architecture, validation, testing, database integration, debugging, and Git-based development workflows.
 
-- IntelliJ method
-> In IntelliJ, Go to the 'Git' button on the top toolbar. Select the new branch option and create a name for the branch. Make sure checkout branch is selected and press create. You can now add a commit message and push the new branch to the local repo.
+## Features
 
-## SUPPORT
-If you need additional support, please navigate to the course page and reach out to your course instructor.
-## FUTURE USE
-Take this opportunity to create or add to a simple resume portfolio to highlight and showcase your work for future use in career search, experience, and education!
+- Manage inventory products and parts
+- Add and update product and part information
+- Associate parts with products
+- Implement purchasing functionality
+- Automatically update inventory after purchases
+- Enforce minimum and maximum inventory limits
+- Display validation messages when inventory rules are violated
+- Seed sample inventory without overwriting existing data
+- Provide application navigation and an About page
+- Validate application functionality using JUnit tests
+
+## Technologies and Skills
+
+- Java
+- Spring Boot
+- Spring Framework
+- Spring MVC
+- JPA / Hibernate
+- HTML
+- Thymeleaf
+- JUnit
+- Relational Databases
+- Git / GitLab
+- Object-Oriented Programming
+- Input Validation
+- Debugging
+- Full-Stack Development
+
+## Application Architecture
+
+The application follows a layered Spring Boot structure.
+
+- **Controllers** handle requests and application navigation
+- **Models / Entities** represent products and parts
+- **Repositories** manage database interactions
+- **Thymeleaf Templates** provide the user interface
+- **Validation Logic** enforces inventory business rules
+- **JUnit Tests** verify application functionality
+
+## Problem Solved
+
+Inventory systems must maintain accurate stock levels while preventing invalid data and supporting purchasing operations.
+
+This application automates those processes by enforcing inventory rules, validating user input, managing product and part relationships, and updating inventory when purchases occur.
+
+## Key Improvements
+
+During development, I enhanced the application by:
+
+- Adding purchasing functionality that updates inventory automatically
+- Implementing minimum and maximum inventory constraints
+- Providing user-facing validation messages for invalid inventory values
+- Adding sample products and parts without overwriting existing data
+- Updating navigation and creating an About page
+- Creating unit tests for newly implemented inventory functionality
+
+## What I Learned
+
+Through this project, I strengthened my understanding of:
+
+- Developing applications with Java and Spring Boot
+- Working with MVC architecture
+- Modifying and debugging an existing codebase
+- Implementing business rules and validation
+- Connecting Java applications to relational databases using JPA Hibernate
+- Creating and testing application functionality with JUnit
+- Managing source code using Git and GitLab
+- Working across frontend, backend, and database layers
+
+## Possible Future Improvements
+
+Future improvements could include:
+
+- Adding authentication and user accounts
+- Creating REST API endpoints
+- Improving search and filtering functionality
+- Adding more comprehensive automated tests
+- Improving the user interface and responsive design
+- Deploying the application to a cloud platform
+- Adding reporting and inventory analytics
+
+
+Chanel Benard
